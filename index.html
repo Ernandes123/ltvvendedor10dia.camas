@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendedor Pronto em 10 Dias – Camas e Colchões | LTV Company</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1B3A;--navy2:#13284F;--navy3:#1C3566;--gold:#D4A84B;--gold2:#E9C77A;--white:#FFFFFF;--muted:#AAB6CC;--red:#E06C6C;--green:#5FBF8F}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#050C1C;overflow:hidden;font-family:'Montserrat',system-ui,sans-serif;color:var(--white)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1280px;height:720px;min-width:1280px;flex-shrink:0;position:relative;transform-origin:center center;background:var(--navy);overflow:hidden;box-shadow:0 20px 80px rgba(0,0,0,.6)}
+.slide{position:absolute;inset:0;padding:56px 80px 76px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .45s ease,transform .45s ease;transform:translateX(30px)}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.prev{transform:translateX(-30px)}
+.slide::before{content:"";position:absolute;right:-180px;top:-180px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(212,168,75,.13),transparent 70%);pointer-events:none}
+.brand{position:absolute;left:80px;bottom:26px;font-size:12px;letter-spacing:3px;color:var(--muted);font-weight:600}
+.brand b{color:var(--gold)}
+.pg{position:absolute;right:80px;bottom:26px;font-size:12px;color:var(--muted);font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:800;letter-spacing:3px;color:var(--navy);background:var(--gold);padding:6px 14px;border-radius:4px;margin-bottom:18px;align-self:flex-start}
+h1{font-size:64px;font-weight:900;line-height:1.05}
+h2{font-size:42px;font-weight:800;line-height:1.15;margin-bottom:10px}
+h2 em,h1 em{font-style:normal;color:var(--gold)}
+.sub{font-size:20px;color:var(--muted);font-weight:500;line-height:1.45;max-width:900px}
+.row{display:flex;gap:22px}
+.card{background:var(--navy2);border:1px solid rgba(212,168,75,.22);border-radius:14px;padding:22px}
+.card h3{font-size:19px;font-weight:800;color:var(--gold);margin-bottom:8px}
+.card p,.card li{font-size:15.5px;line-height:1.45;color:#DCE3F0}
+.card ul{padding-left:18px}
+.num{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex-shrink:0}
+/* cover */
+.cover{justify-content:center;background:linear-gradient(135deg,var(--navy) 0%,var(--navy3) 100%)}
+.cover .line{width:90px;height:5px;background:var(--gold);margin:28px 0}
+.cover .meta{font-size:18px;color:var(--muted);font-weight:600}
+.cover .meta b{color:var(--white)}
+.bigdays{position:absolute;right:90px;top:50%;transform:translateY(-50%);font-size:300px;font-weight:900;color:rgba(212,168,75,.12);line-height:1}
+/* why */
+.vs{display:grid;grid-template-columns:1fr 80px 1fr;align-items:stretch;gap:0;margin-top:34px}
+.vs .card{padding:30px}
+.vs .plus{display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;color:var(--gold)}
+.vs .big{font-size:30px;font-weight:900;margin-bottom:10px}
+.result{margin-top:28px;background:var(--gold);color:var(--navy);border-radius:12px;padding:18px 26px;font-size:21px;font-weight:800;text-align:center}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:34px}
+.day{background:var(--navy2);border-radius:10px;padding:14px 8px;text-align:center;border-top:4px solid var(--c);cursor:default;transition:transform .2s}
+.day:hover{transform:translateY(-4px)}
+.day .d{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:1px}
+.day .n{font-size:32px;font-weight:900;margin:2px 0}
+.day .s{font-size:11.5px;font-weight:700;color:var(--c)}
+.legend{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}
+.legend .card{padding:16px;border-left:5px solid var(--c)}
+.legend .card h3{color:var(--white);font-size:16px}
+.legend .card p{font-size:13.5px}
+/* script */
+.gap-demo{margin-top:22px;background:var(--white);color:var(--navy);border-radius:14px;padding:26px 30px;font-size:24px;font-weight:600;line-height:1.6;min-height:150px}
+.gap-demo span.w{display:inline-block;padding:0 3px;border-radius:4px;transition:all .25s}
+.gap-demo span.w.x{background:var(--navy);color:var(--navy)}
+.btns{display:flex;gap:12px;margin-top:16px;align-items:center}
+.btn{background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:11px 20px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.steps5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px}
+.steps5 .card{padding:14px;display:flex;gap:10px;align-items:flex-start}
+.steps5 .num{width:32px;height:32px;font-size:15px}
+.steps5 p{font-size:14px;font-weight:600}
+.counter{font-size:15px;color:var(--muted);font-weight:600}
+/* personas */
+.personas{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px}
+.persona{background:var(--navy2);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;border:1px solid rgba(212,168,75,.2)}
+.persona .who{font-size:16px;font-weight:800;color:var(--gold)}
+.bubble{background:#DCF8C6;color:#1A1A1A;border-radius:12px 12px 12px 2px;padding:10px 12px;font-size:14px;line-height:1.35;font-weight:500;position:relative}
+.persona .test{font-size:13px;color:#DCE3F0;line-height:1.4;margin-top:auto}
+.persona .test b{color:var(--white)}
+.howto{display:flex;gap:14px;margin-top:22px}
+.howto .card{flex:1;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.howto .num{width:34px;height:34px;font-size:16px}
+.howto p{font-size:14.5px}
+/* objections */
+.formula{display:flex;gap:10px;margin:18px 0 22px}
+.formula div{flex:1;background:var(--navy2);border-radius:10px;padding:12px;text-align:center;font-weight:800;font-size:17px;border-bottom:3px solid var(--gold)}
+.formula div small{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:3px}
+.flips{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.flip{perspective:900px;height:170px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:center}
+.flip .f{background:var(--navy2);border:1px solid rgba(212,168,75,.3);font-size:19px;font-weight:800;text-align:center;align-items:center}
+.flip .f small{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:2px;margin-top:10px}
+.flip .b{background:var(--gold);color:var(--navy);transform:rotateY(180deg);font-size:13.5px;font-weight:600;line-height:1.4}
+.flip .b b{font-size:11px;letter-spacing:1px;display:block;margin-bottom:5px}
+/* 1:1 */
+.flow{display:flex;gap:0;margin-top:30px;align-items:stretch}
+.flow .card{flex:1;position:relative;padding:20px 18px}
+.flow .arrow{width:34px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:26px;font-weight:900}
+.flow .t{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.metas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.metas .card{border-top:4px solid var(--gold)}
+.warn{margin-top:20px;font-size:16px;color:var(--gold2);font-weight:600;border-left:4px solid var(--gold);padding-left:14px}
+/* shadow */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+.two .card{padding:26px}
+.two .big{font-size:52px;font-weight:900;color:var(--gold);line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--navy3);border-radius:20px;padding:7px 13px;font-size:13px;font-weight:600}
+/* audit */
+.audit{display:grid;grid-template-columns:1.6fr 1fr;gap:26px;margin-top:20px;flex:1;min-height:0}
+.checks{display:flex;flex-direction:column;gap:7px}
+.chk{display:flex;gap:12px;align-items:center;background:var(--navy2);border-radius:8px;padding:8px 12px;cursor:pointer;user-select:none;transition:background .2s}
+.chk .box{width:22px;height:22px;border-radius:5px;border:2px solid var(--gold);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--navy);font-size:14px}
+.chk.on{background:var(--navy3)}
+.chk.on .box{background:var(--gold)}
+.chk.on .box::after{content:"✓"}
+.chk .e{font-size:11px;font-weight:800;color:var(--gold);width:96px;flex-shrink:0}
+.chk .t{font-size:14px;font-weight:500}
+.score{background:var(--navy2);border-radius:16px;padding:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid rgba(212,168,75,.3)}
+.score .v{font-size:110px;font-weight:900;color:var(--gold);line-height:1}
+.score .v small{font-size:36px;color:var(--muted)}
+.score .verdict{margin-top:14px;font-size:19px;font-weight:800;padding:10px 16px;border-radius:8px;background:var(--navy3)}
+.score .scale{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.6}
+/* grad */
+.grad{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:22px}
+.crit{display:flex;flex-direction:column;gap:10px}
+.crit div{display:flex;gap:12px;align-items:center;background:var(--navy2);padding:13px 16px;border-radius:10px;font-size:16px;font-weight:600}
+.crit div::before{content:"✓";color:var(--navy);background:var(--gold);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
+.week{display:flex;flex-direction:column;gap:10px}
+.week div{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;background:var(--navy2);padding:12px 16px;border-radius:10px;font-size:15px}
+.week div b{color:var(--gold);font-size:14px}
+.week div i{font-style:normal;color:var(--muted);font-size:13px;text-align:right}
+/* end */
+.end{justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,var(--navy3),var(--navy))}
+.end .q{font-size:46px;font-weight:900;line-height:1.2;max-width:960px}
+.end .q em{font-style:normal;color:var(--gold)}
+/* nav */
+#progress{position:fixed;left:0;bottom:0;height:4px;background:var(--gold);transition:width .35s;z-index:10}
+#rotate{display:none;position:fixed;left:50%;top:calc(50% + 135px);transform:translateX(-50%);background:#D4A84B;color:#0B1B3A;font-weight:800;font-size:14px;padding:10px 16px;border-radius:24px;z-index:11;white-space:nowrap}
+@media (orientation:portrait) and (max-width:700px){#rotate{display:block}}
+@media (hover:none){#hint{display:none}}
+#hint{position:fixed;right:16px;bottom:12px;font-size:12px;color:#5d6a85;z-index:10}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 CAPA -->
+<section class="slide cover">
+  <div class="bigdays">10</div>
+  <span class="tag">TREINAMENTO COMERCIAL · {{loja}}</span>
+  <h1>Vendedor Pronto<br>em <em>10 Dias</em></h1>
+  <div class="line"></div>
+  <p class="sub" style="font-size:24px;color:#fff;font-weight:600">Camas e Colchões</p>
+  <p class="meta" style="margin-top:12px">5 passos para transformar o roteiro das 7 etapas em vendas · <b>{{cidade}}</b></p>
+</section>
+
+<!-- 2 POR QUE -->
+<section class="slide">
+  <span class="tag">POR QUE ESTE PROGRAMA</span>
+  <h2>Roteiro sem treino <em>fica na gaveta</em></h2>
+  <p class="sub">O lead chega do anúncio pronto para conversar. O que decide a venda é o que o vendedor faz nos primeiros minutos no WhatsApp.</p>
+  <div class="vs">
+    <div class="card"><div class="big">7 etapas</div><p style="font-size:18px">O <b>quê</b> falar: abordagem, sondagem, apresentação, test drive, objeções, fechamento e pós-venda.</p></div>
+    <div class="plus">+</div>
+    <div class="card"><div class="big">5 passos</div><p style="font-size:18px"><b>Como</b> o time absorve e aplica: script, role play, 1:1, shadowing e auditoria de conversas.</p></div>
+  </div>
+  <div class="result">= vendedor que fala com segurança, sem improviso e sem desconto de cara</div>
+</section>
+
+<!-- 3 JORNADA -->
+<section class="slide">
+  <span class="tag">A JORNADA</span>
+  <h2>10 dias, <em>5 passos</em>, ~1 hora por dia</h2>
+  <div class="tl" id="tl"></div>
+  <div class="legend">
+    <div class="card" style="--c:#D4A84B"><h3>1 · Script</h3><p>Decorar o roteiro com a técnica de lacunas</p></div>
+    <div class="card" style="--c:#7FB2FF"><h3>2 · Role play</h3><p>Treinar contra 5 clientes difíceis</p></div>
+    <div class="card" style="--c:#5FBF8F"><h3>3 · Reunião 1:1</h3><p>Sonho, ponto fraco e 3 metas</p></div>
+    <div class="card" style="--c:#C792EA"><h3>4 · Shadowing</h3><p>Ver o melhor vendedor em ação</p></div>
+    <div class="card" style="--c:#E06C6C"><h3>5 · Auditoria</h3><p>Nota nas conversas reais</p></div>
+  </div>
+</section>
+
+<!-- 4 SCRIPT -->
+<section class="slide">
+  <span class="tag">PASSO 1 · DIAS 1 E 2</span>
+  <h2>Script: a técnica das <em>lacunas</em></h2>
+  <p class="sub">Leia em voz alta, risque uma palavra e leia de novo completando de memória. Repita até riscar tudo.</p>
+  <div class="gap-demo" id="gapDemo"></div>
+  <div class="btns">
+    <button class="btn" id="riscar">Riscar uma palavra</button>
+    <button class="btn ghost" id="resetGap">Recomeçar</button>
+    <span class="counter" id="gapCount"></span>
+  </div>
+  <div class="steps5">
+    <div class="card"><div class="num">1</div><p>Imprima 2 cópias</p></div>
+    <div class="card"><div class="num">2</div><p>Leia em voz alta</p></div>
+    <div class="card"><div class="num">3</div><p>Risque uma palavra</p></div>
+    <div class="card"><div class="num">4</div><p>Leia de novo, completando</p></div>
+    <div class="card"><div class="num">5</div><p>Repita até riscar tudo</p></div>
+  </div>
+</section>
+
+<!-- 5 ROLE PLAY -->
+<section class="slide">
+  <span class="tag">PASSO 2 · DIAS 3 E 4</span>
+  <h2>Role play: <em>5 clientes</em> para vencer</h2>
+  <div class="personas">
+    <div class="persona"><div class="who">A do preço</div><div class="bubble">Qual o valor desse colchão do anúncio?</div><div class="test"><b>Testa:</b> responder preço sem perder a sondagem</div></div>
+    <div class="persona"><div class="who">O "vou pensar"</div><div class="bubble">Gostei, mas vou pensar e te aviso.</div><div class="test"><b>Testa:</b> achar a objeção real e marcar o próximo passo</div></div>
+    <div class="persona"><div class="who">O casal indeciso</div><div class="bubble">Meu marido gosta de firme e eu de macio.</div><div class="test"><b>Testa:</b> sondar os dois e trazer o casal ao test drive</div></div>
+    <div class="persona"><div class="who">O pesquisador</div><div class="bubble">Na internet esse modelo está mais barato.</div><div class="test"><b>Testa:</b> mostrar o valor da loja: testar, entrega, troca</div></div>
+    <div class="persona"><div class="who">A da dor nas costas</div><div class="bubble">Acordo toda manhã com dor na lombar.</div><div class="test"><b>Testa:</b> vender com consultoria, sem prometer cura</div></div>
+  </div>
+  <div class="howto">
+    <div class="card"><div class="num">1</div><p>Gestor faz o cliente, pelo WhatsApp de verdade</p></div>
+    <div class="card"><div class="num">2</div><p>Rodadas de até 10 minutos</p></div>
+    <div class="card"><div class="num">3</div><p>Feedback: 1 acerto + 1 ajuste + nota</p></div>
+    <div class="card"><div class="num">4</div><p>Nota abaixo de 7? Repete na hora</p></div>
+  </div>
+</section>
+
+<!-- 6 OBJEÇÕES -->
+<section class="slide">
+  <span class="tag">PASSO 2 · BANCO DE OBJEÇÕES</span>
+  <h2>A fórmula para <em>qualquer objeção</em></h2>
+  <div class="formula">
+    <div>Concordar<small>"Entendo totalmente"</small></div>
+    <div>Perguntar<small>"O que pesou mais?"</small></div>
+    <div>Responder<small>com o benefício certo</small></div>
+    <div>Devolver<small>com uma pergunta</small></div>
+  </div>
+  <div class="flips">
+    <div class="flip"><div class="in"><div class="f">"Está caro."<small>CLIQUE PARA VIRAR</small></div><div class="b"><b>RESPOSTA</b>"Entendo. Caro comparado a quê? Um colchão dura de 8 a 10 anos. Quer que eu simule a parcela que cabe para você?"</div></div></div>
+    <div class="flip"><div class="in"><div class="f">"Vou pensar."<small>CLIQUE PARA VIRAR</small></div><div class="b"><b>RESPOSTA</b>"Claro, é uma compra para anos. O que ficou na dúvida: o modelo ou o valor?"</div></div></div>
+    <div class="flip"><div class="in"><div class="f">"Vou ver com meu marido."<small>CLIQUE PARA VIRAR</small></div><div class="b"><b>RESPOSTA</b>"Faz todo sentido, a cama é dos dois. Que tal virem juntos fazer o test drive? Hoje à tarde ou sábado de manhã?"</div></div></div>
+    <div class="flip"><div class="in"><div class="f">"Na internet está mais barato."<small>CLIQUE PARA VIRAR</small></div><div class="b"><b>RESPOSTA</b>"Pode estar. Lá você não deita antes de comprar. Aqui você testa, tem entrega e troca. Quer comparar deitando?"</div></div></div>
+    <div class="flip"><div class="in"><div class="f">"Só estou olhando."<small>CLIQUE PARA VIRAR</small></div><div class="b"><b>RESPOSTA</b>"Sem problema. Há quanto tempo você tem o colchão atual?"</div></div></div>
+    <div class="flip"><div class="in"><div class="f">"Medo de não me adaptar."<small>CLIQUE PARA VIRAR</small></div><div class="b"><b>RESPOSTA</b>"Dúvida comum. Por isso o test drive: você deita 10 minutos em cada modelo antes de decidir."</div></div></div>
+    <div class="flip"><div class="in"><div class="f">"A entrega demora."<small>CLIQUE PARA VIRAR</small></div><div class="b"><b>RESPOSTA</b>"Para quando você precisa? Vou confirmar com a logística e te digo a data certa."</div></div></div>
+    <div class="flip"><div class="in"><div class="f">"Esse colchão cura dor nas costas?"<small>CLIQUE PARA VIRAR</small></div><div class="b"><b>RESPOSTA</b>"Não posso prometer isso, quem avalia dor é o médico. Garanto o suporte certo para seu peso e jeito de dormir. Vamos testar?"</div></div></div>
+  </div>
+</section>
+
+<!-- 7 1:1 -->
+<section class="slide">
+  <span class="tag">PASSO 3 · DIA 5</span>
+  <h2>Reunião 1:1: do <em>sonho</em> à meta</h2>
+  <div class="flow">
+    <div class="card"><div class="t">10 MIN</div><h3>Sonho</h3><p>"O que você quer conquistar nos próximos 12 meses?"</p></div>
+    <div class="arrow">›</div>
+    <div class="card"><div class="t">5 MIN</div><h3>Conta</h3><p>Sonho em vendas por mês: renda ÷ comissão por colchão</p></div>
+    <div class="arrow">›</div>
+    <div class="card"><div class="t">10 MIN</div><h3>Ponto fraco</h3><p>"Em qual das 7 etapas você se sente mais inseguro?"</p></div>
+    <div class="arrow">›</div>
+    <div class="card"><div class="t">15 MIN</div><h3>3 metas + assinatura</h3><p>Próximo 1:1 marcado em 30 dias</p></div>
+  </div>
+  <div class="metas">
+    <div class="card"><h3>Atividade</h3><p>Responder todo lead em até 5 minutos</p></div>
+    <div class="card"><h3>Conversão</h3><p>Agendar test drive com [x]% dos leads</p></div>
+    <div class="card"><h3>Comportamento</h3><p>Não oferecer desconto antes da etapa 5</p></div>
+  </div>
+  <p class="warn">O 1:1 não é bronca. Se o vendedor sair cobrado e não apoiado, a reunião falhou.</p>
+</section>
+
+<!-- 8 SHADOWING -->
+<section class="slide">
+  <span class="tag">PASSO 4 · DIAS 6 E 7</span>
+  <h2>Shadowing: aprender com <em>quem já vende</em></h2>
+  <p class="sub">Mesma loja, mesmo produto, mesmo cliente. Referência: <b style="color:#fff">{{melhor_vendedor}}</b>.</p>
+  <div class="two">
+    <div class="card">
+      <div class="big">10</div>
+      <h3 style="margin-top:8px">conversas de WhatsApp · dia 6</h3>
+      <p>5 que viraram venda e 5 que se perderam. O novato lê todas e preenche a ficha de observação.</p>
+      <div class="chips"><span class="chip">Tempo de resposta</span><span class="chip">Perguntas de sondagem</span><span class="chip">Convite ao test drive</span><span class="chip">Onde o cliente sumiu</span></div>
+    </div>
+    <div class="card">
+      <div class="big">2</div>
+      <h3 style="margin-top:8px">test drives na loja · dia 7</h3>
+      <p>O novato acompanha em silêncio: como o colega recebe, conduz o teste deitado e pede o fechamento.</p>
+      <div class="chips"><span class="chip">Recepção</span><span class="chip">Teste deitado</span><span class="chip">Pedido de fechamento</span><span class="chip">3 frases para copiar</span></div>
+    </div>
+  </div>
+  <p class="warn">Antes de compartilhar conversas, cubra nome e telefone dos clientes.</p>
+</section>
+
+<!-- 9 AUDITORIA -->
+<section class="slide">
+  <span class="tag">PASSO 5 · DIAS 8 E 9</span>
+  <h2>Auditoria: a conversa <em>é a gravação</em></h2>
+  <div class="audit">
+    <div class="checks" id="checks"></div>
+    <div class="score">
+      <div style="font-size:13px;font-weight:800;letter-spacing:2px;color:var(--muted)">NOTA DA CONVERSA</div>
+      <div class="v"><span id="sc">0</span><small>/10</small></div>
+      <div class="verdict" id="verdict">Marque os itens</div>
+      <div class="scale">8 a 10 · pronto<br>6 ou 7 · ajuste pontual<br>abaixo de 6 · refazer role play da etapa</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 FORMATURA -->
+<section class="slide">
+  <span class="tag">DIA 10 · FORMATURA</span>
+  <h2>Aprovado ou <em>5 dias de reforço</em></h2>
+  <div class="grad">
+    <div>
+      <h3 style="color:var(--gold);font-size:18px;margin-bottom:12px">Critérios de aprovação</h3>
+      <div class="crit">
+        <div>Fala as 7 etapas sem ler</div>
+        <div>Nota 7+ no role play final</div>
+        <div>Nota 8+ em 3 conversas novas</div>
+        <div>Ficha 1:1 com 3 metas assinada</div>
+      </div>
+    </div>
+    <div>
+      <h3 style="color:var(--gold);font-size:18px;margin-bottom:12px">Depois: a rotina semanal</h3>
+      <div class="week">
+        <div><b>Segunda</b><span>Role play relâmpago: 1 objeção sorteada</span><i>15 min</i></div>
+        <div><b>Quarta</b><span>Auditoria de 3 conversas por vendedor</span><i>30 min</i></div>
+        <div><b>Sexta</b><span>Indicadores da semana com o time</span><i>20 min</i></div>
+        <div><b>Todo mês</b><span>Reunião 1:1 para revisar as metas</span><i>30 min</i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 FIM -->
+<section class="slide end">
+  <span class="tag" style="align-self:center">{{loja}} · {{cidade}}</span>
+  <p class="q">O anúncio traz o cliente.<br><em>O vendedor treinado</em> transforma em venda.</p>
+  <p class="sub" style="margin-top:26px;text-align:center">Gestor responsável: <b style="color:#fff">{{gestor}}</b></p>
+  <p style="margin-top:40px;font-weight:800;letter-spacing:4px;color:var(--gold)">LTV COMPANY</p>
+</section>
+
+</div></div>
+<div id="progress"></div>
+<div id="rotate">↻ Gire o celular para ver em tela cheia</div>
+<div id="hint">← → navegar · F tela cheia</div>
+
+<script>
+/* ========= CONFIG: dados da loja (substituídos em todos os slides) ========= */
+const CONFIG = {
+  loja: "Esquina dos Colchões",
+  cidade: "Caruaru – PE",
+  gestor: "Cláudia",
+  melhor_vendedor: "Cláudia",
+  data_inicio: "[dd/mm]"
+};
+/* ========================================================================== */
+
+(function(){
+  const stage=document.getElementById('stage');
+  // substitui {{campos}}
+  const walk=n=>{ if(n.nodeType===3){ n.nodeValue=n.nodeValue.replace(/\{\{(\w+)\}\}/g,(m,k)=>CONFIG[k]??m);} else n.childNodes.forEach(walk); };
+  walk(stage); document.title=document.title.replace(/\{\{(\w+)\}\}/g,(m,k)=>CONFIG[k]??m);
+
+  // escala
+  function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform='scale('+s+')';}
+  addEventListener('resize',fit);fit();
+
+  // timeline
+  const P=[['Script','#D4A84B'],['Role play','#7FB2FF'],['1:1','#5FBF8F'],['Shadowing','#C792EA'],['Auditoria','#E06C6C'],['Formatura','#E9C77A']];
+  const map=[0,0,1,1,2,3,3,4,4,5];
+  document.getElementById('tl').innerHTML=map.map((p,i)=>`<div class="day" style="--c:${P[p][1]}"><div class="d">DIA</div><div class="n">${i+1}</div><div class="s">${P[p][0]}</div></div>`).join('');
+
+  // lacunas
+  const frase="Colchão a gente escolhe deitando. Qual o melhor horário para você vir fazer o test drive: hoje à tarde ou amanhã de manhã?";
+  const demo=document.getElementById('gapDemo'),cnt=document.getElementById('gapCount');
+  function buildGap(){demo.innerHTML=frase.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');upd();}
+  function upd(){const all=demo.querySelectorAll('.w'),x=demo.querySelectorAll('.w.x');cnt.textContent=x.length===all.length?'Frase inteira riscada: agora fale de cor!':`${x.length} de ${all.length} palavras riscadas`;}
+  document.getElementById('riscar').onclick=e=>{e.stopPropagation();const r=[...demo.querySelectorAll('.w:not(.x)')];if(r.length){r[Math.floor(Math.random()*r.length)].classList.add('x');upd();}};
+  document.getElementById('resetGap').onclick=e=>{e.stopPropagation();buildGap();};
+  buildGap();
+
+  // flips
+  document.querySelectorAll('.flip').forEach(f=>f.onclick=e=>{e.stopPropagation();f.classList.toggle('on');});
+
+  // auditoria
+  const items=[['1. Abordagem','Respondeu em até 5 minutos'],['1. Abordagem','Apresentou-se e terminou com pergunta'],['2. Sondagem','3+ perguntas antes de falar de produto'],['2. Sondagem','Quem usa, tamanho e principal incômodo'],['3. Apresentação','No máximo 2 modelos, ligados à dor'],['4. Test drive','Convite com duas opções de horário'],['5. Objeções','Perguntou o motivo; sem desconto de cara'],['6. Fechamento','Pediu o fechamento com forma de pagamento'],['7. Pós-venda','Mensagem pós-entrega + pedido de indicação'],['Follow-up','Retomou em 1, 3 e 7 dias']];
+  const ch=document.getElementById('checks'),sc=document.getElementById('sc'),vd=document.getElementById('verdict');
+  ch.innerHTML=items.map(([e,t])=>`<div class="chk"><div class="box"></div><div class="e">${e}</div><div class="t">${t}</div></div>`).join('');
+  ch.querySelectorAll('.chk').forEach(c=>c.onclick=e=>{e.stopPropagation();c.classList.toggle('on');const n=ch.querySelectorAll('.chk.on').length;sc.textContent=n;
+    if(n===0){vd.textContent='Marque os itens';vd.style.background='';vd.style.color='';}
+    else if(n>=8){vd.textContent='Pronto';vd.style.background='#5FBF8F';vd.style.color='#0B1B3A';}
+    else if(n>=6){vd.textContent='Ajuste pontual';vd.style.background='#D4A84B';vd.style.color='#0B1B3A';}
+    else{vd.textContent='Refazer role play';vd.style.background='#E06C6C';vd.style.color='#fff';}});
+
+  // navegação
+  const slides=[...document.querySelectorAll('.slide')];let cur=0;
+  slides.forEach((s,i)=>{if(!s.classList.contains('cover')&&!s.classList.contains('end')){s.insertAdjacentHTML('beforeend',`<div class="brand"><b>LTV</b> COMPANY · VENDEDOR PRONTO EM 10 DIAS</div><div class="pg">${i+1} / ${slides.length}</div>`);}});
+  function go(n){cur=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>{s.classList.toggle('active',i===cur);s.classList.toggle('prev',i<cur);});document.getElementById('progress').style.width=((cur+1)/slides.length*100)+'%';try{history.replaceState(null,'','#'+(cur+1));}catch(e){}}
+  addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();go(cur+1);}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1);}else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();}else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);});
+  let sx=null;addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));sx=null;});
+  addEventListener('click',e=>{if(e.target.closest('button,.flip,.chk'))return;go(cur+(e.clientX>innerWidth/2?1:-1));});
+  const h=parseInt(location.hash.slice(1));go(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
