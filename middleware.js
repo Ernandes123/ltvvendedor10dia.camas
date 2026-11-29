@@ -1,28 +1,28 @@
-// Protege todo o site com usuário e senha (Basic Auth).
-// O login fica nas variáveis de ambiente SITE_USER e SITE_PASS da Vercel.
 export const config = { matcher: '/:path*' };
 
 export default function middleware(request) {
+  const envUser = (process.env.SITE_USER || '').trim();
+  const envPass = (process.env.SITE_PASS || '').trim();
   const auth = request.headers.get('authorization');
 
-  if (auth && auth.startsWith('Basic ')) {
+  if (envUser && envPass && auth && auth.startsWith('Basic ')) {
     const decoded = atob(auth.slice(6));
     const sep = decoded.indexOf(':');
-    const user = decoded.slice(0, sep);
-    const pass = decoded.slice(sep + 1);
+    const user = decoded.slice(0, sep).trim();
+    const pass = decoded.slice(sep + 1).trim();
 
-    if (
-      process.env.SITE_USER &&
-      process.env.SITE_PASS &&
-      user === process.env.SITE_USER &&
-      pass === process.env.SITE_PASS
-    ) {
-      return; // login correto: libera o site
+    if (user.toLowerCase() === envUser.toLowerCase() && pass === envPass) {
+      return;
     }
   }
 
-  return new Response('Acesso restrito', {
+  const status = envUser && envPass ? 'login incorreto' : 'variaveis nao encontradas';
+
+  return new Response('Acesso restrito (' + status + ')', {
     status: 401,
-    headers: { 'WWW-Authenticate': 'Basic realm="Area do cliente", charset="UTF-8"' },
+    headers: {
+      'WWW-Authenticate': 'Basic realm="Area do cliente", charset="UTF-8"',
+      'Content-Type': 'text/plain; charset=utf-8',
+    },
   });
 }
